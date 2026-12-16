@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bq1xq4evr7edl"]
+
+[ext_resource type="Script" uid="uid://sr66ep2i7ij" path="res://Assets/Actors/Test/Test.gd" id="1_2sppn"]
+[ext_resource type="FontFile" uid="uid://c48mwi6pr5uu7" path="res://Addons/Font/GrapeSoda.ttf" id="2_wiadg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v0r5c"]
+transparency = 1
+albedo_color = Color(1, 0, 1, 0.5882353)
+
+[sub_resource type="BoxMesh" id="BoxMesh_k4mt7"]
+material = SubResource("StandardMaterial3D_v0r5c")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k4mt7"]
+
+[node name="Test" type="Node3D" unique_id=1840064607]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1725489424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49969172, 0)
+mesh = SubResource("BoxMesh_k4mt7")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1054249345]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=880753674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50712264, 0)
+shape = SubResource("BoxShape3D_k4mt7")
+
+[node name="Collision" type="Node" parent="." unique_id=1021654696]
+script = ExtResource("1_2sppn")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1113603485]
+transform = Transform3D(0.81310076, 0, -0.582123, 0, 1, 0, 0.582123, 0, 0.81310076, 0, 0, 0)
+
+[node name="Label3D" type="Label3D" parent="Node3D" unique_id=340049340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29775494, 1.4804709, 0.75776786)
+billboard = 1
+text = "Action"
+font = ExtResource("2_wiadg")
+
+[connection signal="area_entered" from="Area3D" to="Collision" method="_on_area_3d_area_entered"]
+[connection signal="area_exited" from="Area3D" to="Collision" method="_on_area_3d_area_exited"]

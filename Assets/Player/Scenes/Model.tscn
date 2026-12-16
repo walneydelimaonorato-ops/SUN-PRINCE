@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cxxg6oejx60vl"]
+
+[ext_resource type="Script" uid="uid://bxmdsnpwy88ae" path="res://Assets/Player/Scripts/Models/Anim Logic.gd" id="1_gtlhf"]
+[ext_resource type="PackedScene" uid="uid://ck6t5o7dtemkx" path="res://Assets/Models/Sun Prince.glb" id="1_vx77i"]
+
+[node name="Model" type="Node3D" unique_id=1477547044]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Model Scripts" type="Node" parent="." unique_id=1436624594]
+
+[node name="Anim Logic" type="Node" parent="Model Scripts" unique_id=75495388]
+script = ExtResource("1_gtlhf")
+
+[node name="Anim Play" type="Node" parent="Model Scripts" unique_id=1453342159]
+
+[node name="Sun Prince" parent="." unique_id=1282795241 instance=ExtResource("1_vx77i")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+
+[node name="Control" type="Control" parent="." unique_id=1008430383]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 138.0
+offset_top = 102.0
+offset_right = 178.0
+offset_bottom = 142.0
+
+[node name="Label" type="Label" parent="Control" unique_id=1665151451]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "aaaaaaaaaaa"
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1341951584]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 5.0
+offset_top = 43.0
+offset_right = 45.0
+offset_bottom = 83.0

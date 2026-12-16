@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://bpu6kikfhndg5"]
+
+[ext_resource type="Script" uid="uid://bk1y27afkw86n" path="res://Assets/Player/Scripts/Roots/Root.gd" id="1_t6mta"]
+[ext_resource type="PackedScene" uid="uid://b0hdklh7rssrt" path="res://Assets/Player/Scenes/HUD/HUD.tscn" id="2_a52ai"]
+[ext_resource type="Script" uid="uid://c8q6n6wq1bl1d" path="res://Assets/Player/Scripts/Roots/Inputs.gd" id="2_mwgys"]
+[ext_resource type="Script" uid="uid://s66q5swn87ll" path="res://Assets/Player/Scripts/Roots/Stamina System.gd" id="3_onva2"]
+[ext_resource type="PackedScene" uid="uid://cxxg6oejx60vl" path="res://Assets/Player/Scenes/Model.tscn" id="4_33wup"]
+[ext_resource type="PackedScene" uid="uid://bq1xq4evr7edl" path="res://Assets/Actors/Test/test.tscn" id="5_33wup"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k4mt7"]
+size = Vector3(0.9, 2, 0.7)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_k4mt7"]
+radius = 0.3701172
+
+[sub_resource type="BoxMesh" id="BoxMesh_k4mt7"]
+size = Vector3(50, 0.2, 50)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a52ai"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_mwgys"]
+sky_material = SubResource("ProceduralSkyMaterial_a52ai")
+
+[sub_resource type="Environment" id="Environment_ftc6t"]
+background_mode = 2
+sky = SubResource("Sky_mwgys")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t6mta"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a52ai"]
+material = SubResource("StandardMaterial3D_t6mta")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_53jyj"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_illnr"]
+material = SubResource("StandardMaterial3D_53jyj")
+
+[node name="Player" type="CharacterBody3D" unique_id=162713496]
+script = ExtResource("1_t6mta")
+
+[node name="Root Scripts" type="Node" parent="." unique_id=1309316087]
+
+[node name="Inputs" type="Node" parent="Root Scripts" unique_id=1338349180]
+script = ExtResource("2_mwgys")
+
+[node name="Stamina System" type="Node" parent="Root Scripts" unique_id=778782362]
+script = ExtResource("3_onva2")
+
+[node name="Stamin Regen Timer" type="Timer" parent="Root Scripts/Stamina System" unique_id=963038865]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="HUD" parent="." unique_id=52173987 instance=ExtResource("2_a52ai")]
+
+[node name="Collisions" type="Node3D" parent="." unique_id=409233932]
+
+[node name="Action Coll" type="Area3D" parent="Collisions" unique_id=1392607335]
+collision_layer = 2
+collision_mask = 4
+
+[node name="Action Coll" type="CollisionShape3D" parent="Collisions/Action Coll" unique_id=350320293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9975586, -0.34724283)
+shape = SubResource("BoxShape3D_k4mt7")
+debug_color = Color(0, 0, 1, 0.41960785)
+
+[node name="Camera Rig" type="Node3D" parent="." unique_id=1352320979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6098888, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Camera Rig" unique_id=554388721]
+spring_length = 2.0
+
+[node name="Camera3D" type="Camera3D" parent="Camera Rig/SpringArm3D" unique_id=789824339]
+
+[node name="Model" parent="." unique_id=1477547044 instance=ExtResource("4_33wup")]
+
+[node name="Player Collision" type="CollisionShape3D" parent="." unique_id=1977376934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_k4mt7")
+
+[node name="Node" type="Node" parent="." unique_id=2010841004]
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="Node" unique_id=742190230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.23444009, 0)
+use_collision = true
+mesh = SubResource("BoxMesh_k4mt7")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Node" unique_id=1576009541]
+environment = SubResource("Environment_ftc6t")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Node" unique_id=166017583]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="Node" unique_id=283442944]
+transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 0, -62.059868)
+mesh = SubResource("BoxMesh_a52ai")
+
+[node name="CSGMesh3D3" type="CSGMesh3D" parent="Node" unique_id=1941394512]
+transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 84.99902, -3.8146973e-06, -5.039982)
+mesh = SubResource("BoxMesh_illnr")
+
+[node name="Test" parent="Node" unique_id=1840064607 instance=ExtResource("5_33wup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.1583018)

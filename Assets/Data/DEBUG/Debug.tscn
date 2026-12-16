@@ -1,0 +1,275 @@
+[gd_scene format=3 uid="uid://b3wne3cl8f5qq"]
+
+[ext_resource type="FontFile" uid="uid://cvstrpg3bhqsa" path="res://Addons/Font/sonic-the-hedgehog-1-hud-font.otf" id="1_udbo6"]
+[ext_resource type="Script" uid="uid://c1opw1d61rghy" path="res://Assets/Data/DEBUG/Debug Inputs.gd" id="2_tjdtp"]
+[ext_resource type="Script" uid="uid://iux2a2wdsmbg" path="res://Assets/Data/DEBUG/Drop Monitor.gd" id="2_udbo6"]
+[ext_resource type="Script" uid="uid://bfn8kgbveh6t4" path="res://Assets/Data/DEBUG/Window Buttons.gd" id="3_f74lb"]
+[ext_resource type="Script" uid="uid://dj5asrxokha14" path="res://Assets/Data/DEBUG/Game Creds.gd" id="4_67xvc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1mu3h"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g5shm"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_udbo6"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="Theme" id="Theme_k2uad"]
+Button/colors/font_color = Color(1, 1, 0, 1)
+Button/colors/font_pressed_color = Color(1, 0, 0, 1)
+Button/fonts/font = ExtResource("1_udbo6")
+Button/styles/disabled = SubResource("StyleBoxFlat_1mu3h")
+Button/styles/hover = SubResource("StyleBoxFlat_1mu3h")
+Button/styles/normal = SubResource("StyleBoxFlat_1mu3h")
+Button/styles/pressed = SubResource("StyleBoxFlat_1mu3h")
+Label/fonts/font = ExtResource("1_udbo6")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_g5shm")
+TabContainer/styles/panel = SubResource("StyleBoxFlat_udbo6")
+
+[sub_resource type="Gradient" id="Gradient_udbo6"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_f74lb"]
+gradient = SubResource("Gradient_udbo6")
+
+[node name="Debug" type="Control" unique_id=914395780]
+visible = false
+z_index = 4096
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_k2uad")
+
+[node name="Templates" type="Node" parent="." unique_id=628820008]
+
+[node name="TStr" type="Control" parent="Templates" unique_id=2045168809]
+visible = false
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 10.0
+offset_bottom = 10.0
+scale = Vector2(1.5, 1.5)
+
+[node name="Name" type="Label" parent="Templates/TStr" unique_id=958061588]
+layout_mode = 0
+offset_top = -4.0
+offset_right = 61.0
+offset_bottom = 15.0
+text = "STRING VAR"
+
+[node name="TBoo" type="HBoxContainer" parent="Templates" unique_id=469012694]
+visible = false
+texture_filter = 1
+offset_right = 65.0
+offset_bottom = 19.0
+theme_override_constants/separation = -6
+
+[node name="Value" type="TextureRect" parent="Templates/TBoo" unique_id=1066354780]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-3, -0.5)
+offset_transform_scale = Vector2(0.525, 0.525)
+texture = SubResource("GradientTexture1D_f74lb")
+expand_mode = 2
+
+[node name="Name" type="Label" parent="Templates/TBoo" unique_id=542562562]
+layout_mode = 2
+offset_transform_position = Vector2(-10, 0)
+text = "BOOL VAR"
+
+[node name="TNum" type="HBoxContainer" parent="Templates" unique_id=1043316409]
+visible = false
+texture_filter = 1
+offset_top = -6.0
+offset_right = 116.0
+offset_bottom = 13.0
+scale = Vector2(1.5, 1.5)
+
+[node name="Value" type="Label" parent="Templates/TNum" unique_id=991164722]
+layout_mode = 2
+text = "00"
+
+[node name="Name" type="Label" parent="Templates/TNum" unique_id=1412507496]
+layout_mode = 2
+text = "STRING VAR"
+
+[node name="Scripts" type="Node" parent="." unique_id=481243703]
+
+[node name="Debug Inputs" type="Node" parent="Scripts" unique_id=220656684]
+script = ExtResource("2_tjdtp")
+
+[node name="Drop Monitor Script" type="Node" parent="Scripts" unique_id=1207492291]
+unique_name_in_owner = true
+script = ExtResource("2_udbo6")
+
+[node name="Window Buttons" type="Node" parent="Scripts" unique_id=1731996121]
+script = ExtResource("3_f74lb")
+
+[node name="Window" type="PanelContainer" parent="." unique_id=1361947886]
+layout_mode = 0
+offset_left = 76.0
+offset_right = 265.0
+offset_bottom = 175.0
+scale = Vector2(1.5, 1.5)
+
+[node name="Color" type="ColorRect" parent="Window" unique_id=1246421853]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -30)
+offset_transform_visual_only = false
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="Menus" type="TabContainer" parent="Window" unique_id=362746859]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -30)
+current_tab = 3
+clip_tabs = false
+
+[node name="Help" type="VBoxContainer" parent="Window/Menus" unique_id=428359652]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Num pad" type="Label" parent="Window/Menus/Help" unique_id=1903770245]
+layout_mode = 2
+theme_override_constants/line_spacing = -8
+text = "[KEY *] DEBUG
+[KEY , ] LVL SEL
+[KEY /] FREE CAM
+[KEY 0] QUIT
+[KEY 1] LVL SEL
+[KEY 2] HRD RLD
+[KEY 3] SFT RLD
+[KEY 4] "
+
+[node name="Tip" type="RichTextLabel" parent="Window/Menus/Help" unique_id=1347991219]
+layout_mode = 2
+theme_override_constants/line_separation = -4
+theme_override_fonts/normal_font = ExtResource("1_udbo6")
+theme_override_font_sizes/normal_font_size = 11
+bbcode_enabled = true
+text = "The [color=yellow]Debug Mode[/color] is a [color=FUCHSIA]Developer[/color] 
+and [color=FUCHSIA]Play Tester[/color] exclusive tool.
+Bug Reports:
+([color=blue]DCRD[/color]breadboy0332)"
+fit_content = true
+
+[node name="Drop Monitor" type="VBoxContainer" parent="Window/Menus" unique_id=910397764]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = -7
+metadata/_tab_index = 1
+
+[node name="Animations" type="VBoxContainer" parent="Window/Menus" unique_id=234261863]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="GridContainer" type="GridContainer" parent="Window/Menus" unique_id=1819202563]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -11)
+metadata/_tab_index = 3
+
+[node name="Inv Slot" type="Control" parent="Window/Menus/GridContainer" unique_id=1516450176]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Window/Menus/GridContainer/Inv Slot" unique_id=97415295]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+text = "HELP"
+
+[node name="Menus" type="PanelContainer" parent="." unique_id=1863355665]
+layout_mode = 0
+offset_right = 50.666668
+offset_bottom = 111.333336
+scale = Vector2(1.5, 1.5)
+
+[node name="Color" type="ColorRect" parent="Menus" unique_id=1989797625]
+layout_mode = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="Scroll" type="ScrollContainer" parent="Menus" unique_id=1409191344]
+layout_mode = 2
+follow_focus = true
+
+[node name="Menus" type="VBoxContainer" parent="Menus/Scroll" unique_id=996947956]
+layout_mode = 2
+theme_override_constants/separation = -4
+
+[node name="Help" type="Button" parent="Menus/Scroll/Menus" unique_id=890987974]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(2, 0)
+text = "HELP"
+alignment = 0
+
+[node name="Drop" type="Button" parent="Menus/Scroll/Menus" unique_id=1947837030]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(2, 0)
+text = "DROP"
+alignment = 0
+
+[node name="Animation" type="Button" parent="Menus/Scroll/Menus" unique_id=1636798006]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(2, 0)
+text = "ANIM"
+alignment = 0
+
+[node name="Button" type="Button" parent="Menus/Scroll/Menus" unique_id=1590886866]
+layout_mode = 2
+text = "INVE"
+
+[node name="Game Creds" type="Control" parent="." unique_id=807268503]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -154.0
+offset_top = -35.0
+offset_right = -114.0
+offset_bottom = 5.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Menus" type="PanelContainer" parent="Game Creds" unique_id=489102636]
+layout_mode = 0
+offset_right = 26.666626
+offset_bottom = 26.666656
+scale = Vector2(1.5, 1.5)
+
+[node name="Color" type="ColorRect" parent="Game Creds/Menus" unique_id=172294128]
+layout_mode = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="Info" type="RichTextLabel" parent="Game Creds/Menus" unique_id=1805151631]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -2)
+theme_override_constants/line_separation = -8
+theme_override_fonts/normal_font = ExtResource("1_udbo6")
+bbcode_enabled = true
+text = "[color=gold]SUN[color=tomato]SET PRI[color=gold]NCE[color=white]
+VER:"
+fit_content = true
+autowrap_mode = 0
+script = ExtResource("4_67xvc")
+
+[connection signal="pressed" from="Menus/Scroll/Menus/Help" to="Scripts/Window Buttons" method="help"]
+[connection signal="pressed" from="Menus/Scroll/Menus/Drop" to="Scripts/Window Buttons" method="drop"]
+[connection signal="pressed" from="Menus/Scroll/Menus/Animation" to="Scripts/Window Buttons" method="animation"]
+[connection signal="pressed" from="Menus/Scroll/Menus/Button" to="Scripts/Window Buttons" method="Inventory"]

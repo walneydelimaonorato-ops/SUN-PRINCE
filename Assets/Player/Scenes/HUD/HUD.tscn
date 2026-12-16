@@ -1,0 +1,249 @@
+[gd_scene format=3 uid="uid://b0hdklh7rssrt"]
+
+[ext_resource type="Script" uid="uid://b8ms5jsc5pbre" path="res://Assets/Player/Scripts/HUDs/Status Management.gd" id="1_33b4s"]
+[ext_resource type="Theme" uid="uid://b1cmuufseaxs0" path="res://Assets/Themes/Bars.tres" id="2_1caex"]
+[ext_resource type="Texture2D" uid="uid://cvlf4mby5ji3t" path="res://Assets/Player/Sub Item Wheel.png" id="3_77djt"]
+[ext_resource type="FontFile" uid="uid://bwa8i8o4hcyt1" path="res://Addons/Font/Alkhemikal.ttf" id="3_h1a2a"]
+
+[sub_resource type="Gradient" id="Gradient_77djt"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_k4mt7"]
+gradient = SubResource("Gradient_77djt")
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_k4mt7"]
+
+[node name="HUD" type="CanvasLayer" unique_id=52173987]
+
+[node name="HUD Scripts" type="Node" parent="." unique_id=500871196]
+
+[node name="Status" type="Node" parent="HUD Scripts" unique_id=689622170]
+script = ExtResource("1_33b4s")
+
+[node name="In Game" type="Control" parent="." unique_id=471183165]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Status" type="Control" parent="In Game" unique_id=9356379]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Bars" type="Control" parent="In Game/Status" unique_id=1196655546]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 315.0
+offset_bottom = 45.0
+theme = ExtResource("2_1caex")
+
+[node name="Healthx" type="Control" parent="In Game/Status/Bars" unique_id=807140370]
+texture_filter = 1
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SubHealth Bar" type="ProgressBar" parent="In Game/Status/Bars/Healthx" unique_id=112349120]
+unique_name_in_owner = true
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 310.0
+offset_bottom = 4.0
+scale = Vector2(1, 5)
+max_value = 20.0
+step = 0.1
+value = 20.0
+show_percentage = false
+
+[node name="Health Bar" type="ProgressBar" parent="In Game/Status/Bars/Healthx" unique_id=810799459]
+unique_name_in_owner = true
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 0
+offset_right = 310.0
+offset_bottom = 4.0
+scale = Vector2(1, 5)
+max_value = 20.0
+step = 1.0
+value = 17.0
+show_percentage = false
+
+[node name="Health Count" type="Label" parent="In Game/Status/Bars/Healthx" unique_id=1011097746]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 2.0
+offset_right = 36.0
+offset_bottom = 20.0
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_h1a2a")
+theme_override_font_sizes/font_size = 20
+text = "5/20"
+
+[node name="Magicx" type="Control" parent="In Game/Status/Bars" unique_id=574384259]
+anchors_preset = 0
+offset_top = 12.0
+offset_right = 40.0
+offset_bottom = 52.0
+
+[node name="SubMagic Bar" type="ProgressBar" parent="In Game/Status/Bars/Magicx" unique_id=623590621]
+unique_name_in_owner = true
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_top = 12.0
+offset_right = 310.0
+offset_bottom = 16.0
+scale = Vector2(1, 5)
+max_value = 40.0
+step = 0.1
+value = 40.0
+show_percentage = false
+
+[node name="Magic Bar" type="ProgressBar" parent="In Game/Status/Bars/Magicx" unique_id=1550145391]
+unique_name_in_owner = true
+modulate = Color(0, 0.43137255, 1, 1)
+layout_mode = 0
+offset_top = 12.0
+offset_right = 310.0
+offset_bottom = 16.0
+scale = Vector2(1, 5)
+max_value = 40.0
+step = 1.0
+value = 28.0
+show_percentage = false
+
+[node name="Magic Count" type="Label" parent="In Game/Status/Bars/Magicx" unique_id=2103893333]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 2.0
+offset_top = 12.0
+offset_right = 36.0
+offset_bottom = 32.0
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_h1a2a")
+theme_override_font_sizes/font_size = 20
+text = "5/40"
+
+[node name="Staminax" type="Control" parent="In Game/Status/Bars" unique_id=1102174373]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SubStamina Bar" type="TextureProgressBar" parent="In Game/Status/Bars/Staminax" unique_id=174008762]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 474.0
+offset_top = 265.0
+offset_right = 824.0
+offset_bottom = 615.0
+scale = Vector2(0.1, 0.1)
+max_value = 20.0
+step = 0.1
+value = 19.5
+fill_mode = 4
+texture_under = ExtResource("3_77djt")
+texture_progress = ExtResource("3_77djt")
+tint_under = Color(0, 0, 0, 0.49019608)
+tint_progress = Color(1, 1, 0, 1)
+
+[node name="Stamina Bar" type="TextureProgressBar" parent="In Game/Status/Bars/Staminax" unique_id=1476920822]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 474.0
+offset_top = 265.0
+offset_right = 824.0
+offset_bottom = 615.0
+scale = Vector2(0.1, 0.1)
+max_value = 20.0
+step = 0.5
+value = 15.5
+fill_mode = 4
+texture_progress = ExtResource("3_77djt")
+tint_progress = Color(0, 1, 0, 1)
+
+[node name="Sub Items" type="Control" parent="In Game/Status" unique_id=1846920039]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Wheel" type="Control" parent="In Game/Status/Sub Items" unique_id=1897346974]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 0
+
+[node name="TextureRect" type="TextureRect" parent="In Game/Status/Sub Items/Wheel" unique_id=268174601]
+self_modulate = Color(1, 0, 0, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -175.0
+offset_right = 175.0
+offset_bottom = 175.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_77djt")
+
+[node name="TextureRect" type="TextureRect" parent="In Game/Status/Sub Items/Wheel/TextureRect" unique_id=424832687]
+layout_mode = 0
+offset_left = -25.0
+offset_top = 151.0
+offset_right = 39.0
+offset_bottom = 215.0
+texture = SubResource("GradientTexture2D_k4mt7")
+
+[node name="TextureRect3" type="TextureRect" parent="In Game/Status/Sub Items/Wheel/TextureRect" unique_id=2054621553]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 261.0
+offset_right = 89.0
+offset_bottom = 325.0
+texture = SubResource("GradientTexture2D_k4mt7")
+
+[node name="TextureRect2" type="TextureRect" parent="In Game/Status/Sub Items/Wheel/TextureRect" unique_id=102669917]
+layout_mode = 0
+offset_left = 134.0
+offset_top = 311.0
+offset_right = 198.0
+offset_bottom = 375.0
+texture = SubResource("GradientTexture2D_k4mt7")
+
+[node name="Minimap" type="TextureRect" parent="In Game" unique_id=1025162579]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -180.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = SubResource("PlaceholderTexture2D_k4mt7")
+
+[node name="Label" type="Label" parent="In Game" unique_id=207390684]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 77.0
+offset_right = 97.0
+offset_bottom = 100.0
+text = "ANIM DATA"
